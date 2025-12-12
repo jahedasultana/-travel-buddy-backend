@@ -79,8 +79,8 @@ export const createCheckoutSession = catchAsync(async (req: Request, res: Respon
             },
         ],
         mode: 'subscription',
-        success_url: `${process.env.FRONTEND_URL || 'http://localhost:3000'}/payment/success?session_id={CHECKOUT_SESSION_ID}`,
-        cancel_url: `${process.env.FRONTEND_URL || 'http://localhost:3000'}/payment/cancelled`,
+        success_url: `${process.env.FRONTEND_URL || 'https://travelbuddybackend.vercel.app'}/payment/success?session_id={CHECKOUT_SESSION_ID}`,
+        cancel_url: `${process.env.FRONTEND_URL || 'https://travelbuddybackend.vercel.app'}/payment/cancelled`,
         metadata: {
             userId: userId,
             planType: plan

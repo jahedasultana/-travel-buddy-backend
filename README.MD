@@ -28,7 +28,8 @@ Ensure your `.env` file is configured with the following:
 | `DATABASE_URL` | Connection string for PostgreSQL | `postgresql://user:pass@localhost:5432/travelbuddy` |
 | `PORT` | Server listening port | `5000` |
 | `BETTER_AUTH_SECRET` | Secret key for session encryption | `your-secret-key` |
-| `BETTER_AUTH_URL` | Base URL of the backend | `http://localhost:5000` |
+| `BETTER_AUTH_URL` | Base URL of the backend | `https://travelbuddybackend.vercel.app` |
+| `FRONTEND_URL` | Frontend URL for CORS | `https://travelbuddybackend.vercel.app` |
 | `SMTP_HOST` | Email server host | `smtp.gmail.com` |
 | `SMTP_USER` | Email user | `user@example.com` |
 | `SMTP_PASS` | Email password | `app-specific-password` |

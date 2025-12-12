@@ -16,7 +16,7 @@ import joinRequestRoutes from './routes/joinRequestRoutes.js';
 import paymentRoutes from './routes/paymentRoutes.js';
 
 app.use(cors({
-    origin: process.env.FRONTEND_URL || 'http://localhost:3000',
+    origin: process.env.FRONTEND_URL || 'https://travel-buddy-frontend-henna.vercel.app',
     credentials: true
 }));
 app.use(express.json({
