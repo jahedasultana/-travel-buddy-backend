@@ -18,6 +18,7 @@ const router = Router();
 
 router.post('/', authenticateUser, upload.array('images', 5), createPlan);
 router.get('/my-plans', authenticateUser, getMyPlans);
+router.get('/my', authenticateUser, getMyPlans); // Alias for frontend compatibility
 router.get('/search', searchPlans);
 router.get('/', getAllPlans);
 router.get('/:id', getPlanById);

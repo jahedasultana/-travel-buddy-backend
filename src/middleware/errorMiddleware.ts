@@ -24,9 +24,11 @@ export const globalErrorHandler = (
                 message: err.message,
             });
         } else {
+            console.error('Unhandled error:', err);
             res.status(500).json({
                 status: 'error',
                 message: 'Something went very wrong!',
+                ...(process.env.NODE_ENV === 'development' && { error: err.message })
             });
         }
     }

@@ -16,8 +16,11 @@ import joinRequestRoutes from './routes/joinRequestRoutes.js';
 import paymentRoutes from './routes/paymentRoutes.js';
 
 app.use(cors({
-    origin: process.env.FRONTEND_URL || 'https://travel-buddy-frontend-henna.vercel.app',
-    credentials: true
+    origin: [process.env.FRONTEND_URL || 'https://travel-buddy-frontend-henna.vercel.app', 'http://localhost:3000'],
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'Cookie'],
+    exposedHeaders: ['Set-Cookie']
 }));
 app.use(express.json({
     verify: (req: any, res, buf) => {

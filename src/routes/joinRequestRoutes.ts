@@ -17,7 +17,9 @@ router.get('/', authenticateUser, getAllRequests); // Admin only (checked in con
 router.get('/plan/:planId', authenticateUser, getPlanRequests);
 router.put('/:requestId', authenticateUser, respondToRequest);
 router.get('/my-requests', authenticateUser, getUserRequests);
+router.get('/my', authenticateUser, getUserRequests); // Alias for frontend compatibility
 router.get('/my-received-requests', authenticateUser, getRequestsForUserPlans);
+router.get('/for-my-plans', authenticateUser, getRequestsForUserPlans); // Alias for frontend compatibility
 router.delete('/:requestId', authenticateUser, deleteRequest);
 
 export default router;

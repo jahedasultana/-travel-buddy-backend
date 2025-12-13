@@ -1,12 +1,13 @@
 import { Router } from 'express';
-import { getMe } from '../controllers/authController.js';
+import { register, login, logout, getMe, refreshToken } from '../controllers/authController.js';
 import { authenticateUser } from '../middleware/authMiddleware.js';
-import { auth } from '../lib/auth.js';
-import { toNodeHandler } from 'better-auth/node';
 
 const router = Router();
 
+router.post('/register', register);
+router.post('/login', login);
+router.post('/logout', logout);
+router.post('/refresh-token', refreshToken);
 router.get('/me', authenticateUser, getMe);
-router.all(/.*/, toNodeHandler(auth));
 
 export default router;

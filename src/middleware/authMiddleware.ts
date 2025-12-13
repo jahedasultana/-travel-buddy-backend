@@ -1,29 +1,47 @@
 import { type Request, type Response, type NextFunction } from 'express';
-import { auth } from '../lib/auth.js';
-import { fromNodeHeaders } from "better-auth/node";
+import { verifyToken } from '../utils/jwt.js';
+import { prisma } from '../lib/prisma.js';
 
 export const authenticateUser = async (req: Request, res: Response, next: NextFunction) => {
     try {
-        const session = await auth.api.getSession({
-            headers: fromNodeHeaders(req.headers)
+        const authHeader = req.headers.authorization;
+        const token = authHeader && authHeader.startsWith('Bearer ') ? authHeader.substring(7) : null;
+
+        if (!token) {
+            res.status(401).json({ message: 'Access token required' });
+            return;
+        }
+
+        const decoded = verifyToken(token);
+        if (!decoded) {
+            res.status(401).json({ message: 'Invalid or expired token' });
+            return;
+        }
+
+        const user = await prisma.user.findUnique({
+            where: { id: decoded.userId },
+            select: {
+                id: true,
+                name: true,
+                email: true,
+                emailVerified: true,
+                role: true,
+                image: true,
+                bio: true,
+                createdAt: true
+            }
         });
 
-        if (!session) {
-            res.status(401).json({ message: 'Unauthorized' });
+        if (!user) {
+            res.status(401).json({ message: 'User not found' });
             return;
         }
 
         // @ts-ignore
-        req.user = session.user;
-
-        // @ts-ignore
-        if (!session.user.emailVerified) {
-            res.status(403).json({ message: 'Email verification required. Please verify your email.' });
-            return;
-        }
-
+        req.user = user;
         next();
     } catch (error) {
+        console.error('Auth middleware error:', error);
         res.status(500).json({ message: 'Internal server error' });
     }
 };
