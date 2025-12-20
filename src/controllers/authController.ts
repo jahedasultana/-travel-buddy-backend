@@ -23,7 +23,7 @@ export const register = catchAsync(async (req: Request, res: Response, next: Nex
         data: {
             name,
             email,
-            emailVerified: false,
+            emailVerified: true,
             accounts: {
                 create: {
                     accountId: email,
