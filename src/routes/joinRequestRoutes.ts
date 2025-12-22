@@ -15,7 +15,8 @@ const router = express.Router();
 router.post('/', authenticateUser, createRequest);
 router.get('/', authenticateUser, getAllRequests); // Admin only (checked in controller)
 router.get('/plan/:planId', authenticateUser, getPlanRequests);
-router.put('/:requestId', authenticateUser, respondToRequest);
+router.put('/:requestId/respond', authenticateUser, respondToRequest);
+router.put('/:requestId', authenticateUser, respondToRequest); // Keep for backward compatibility
 router.get('/my-requests', authenticateUser, getUserRequests);
 router.get('/my', authenticateUser, getUserRequests); // Alias for frontend compatibility
 router.get('/my-received-requests', authenticateUser, getRequestsForUserPlans);
