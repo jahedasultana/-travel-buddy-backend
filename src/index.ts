@@ -18,7 +18,7 @@ import paymentRoutes from './routes/paymentRoutes.js';
 app.use(cors({
     origin: [process.env.FRONTEND_URL || 'https://travel-buddy-frontend-henna.vercel.app'],
     credentials: true,
-    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization', 'Cookie'],
     exposedHeaders: ['Set-Cookie']
 }));
