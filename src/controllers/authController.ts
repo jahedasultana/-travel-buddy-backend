@@ -53,7 +53,9 @@ export const register = catchAsync(async (req: Request, res: Response, next: Nex
             name: user.name,
             email: user.email,
             emailVerified: user.emailVerified,
-            role: user.role
+            role: user.role,
+            isVerified: user.isVerified,
+            subscriptionStatus: user.subscriptionStatus
         },
         accessToken
     });
@@ -102,7 +104,9 @@ export const login = catchAsync(async (req: Request, res: Response, next: NextFu
             name: user.name,
             email: user.email,
             emailVerified: user.emailVerified,
-            role: user.role
+            role: user.role,
+            isVerified: user.isVerified,
+            subscriptionStatus: user.subscriptionStatus
         },
         accessToken
     });

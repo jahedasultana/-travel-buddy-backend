@@ -28,7 +28,9 @@ export const authenticateUser = async (req: Request, res: Response, next: NextFu
                 role: true,
                 image: true,
                 bio: true,
-                createdAt: true
+                isVerified: true,
+                createdAt: true,
+                subscriptionStatus: true
             }
         });
 

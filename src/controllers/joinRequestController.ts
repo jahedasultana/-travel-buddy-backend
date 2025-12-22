@@ -43,8 +43,7 @@ export const createRequest = catchAsync(async (req: Request, res: Response, next
         return next(new AppError('Request already sent', 400));
     }
 
-    // Feature Limitation: Check active requests count for non-premium users
-    // Fetch user subscription status
+    // Check user verification status
     const user = await prisma.user.findUnique({
         where: { id: userId },
         select: { isVerified: true, subscriptionStatus: true }
@@ -54,19 +53,9 @@ export const createRequest = catchAsync(async (req: Request, res: Response, next
         return next(new AppError('User not found', 404));
     }
 
-    // If not verified/active, check count
-    if (!user.isVerified) {
-        const activeRequestsCount = await prisma.joinRequest.count({
-            where: {
-                userId,
-                status: 'PENDING'
-            }
-        });
-
-        const MAX_FREE_REQUESTS = 3;
-        if (activeRequestsCount >= MAX_FREE_REQUESTS) {
-            return next(new AppError(`Free plan limit reached (${MAX_FREE_REQUESTS} active requests). Upgrade to Premium for unlimited requests.`, 403));
-        }
+    // Require verified badge to send join requests
+    if (!user.isVerified || user.subscriptionStatus !== 'ACTIVE') {
+        return next(new AppError('You need a verified badge to send join requests. Please subscribe to continue.', 403));
     }
 
     const request = await prisma.joinRequest.create({
